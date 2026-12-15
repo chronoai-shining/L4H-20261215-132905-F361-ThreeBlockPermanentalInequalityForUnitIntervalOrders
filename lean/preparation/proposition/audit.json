@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An endpoint may lie on its diagonal or at the last column. Tied scores have identical predecessor and successor sets.",
+      "clause": "matrix-class",
+      "conclusion": "The hypotheses describe exactly the naturally labeled unit interval order antiadjacency matrices in the paper.",
+      "definitions": "A row prefix ends at its last one. Column monotonicity is equivalent to nondecreasing endpoints. The paper’s score labels preserve the order of these prefixes.",
+      "dependencies": "Paper Section 2, pages 3–4. Target.lean lines 5–8. ThreeBlocks.lean lines 650–655 and 808–812.",
+      "hypotheses": "Each endpoint is at least its row index and belongs to the finite index type. Each entry is one precisely when its column is at or before that endpoint.",
+      "nonvacuity": "Both diagonal-ending prefixes and rows entirely filled with ones are admitted at every positive order.",
+      "quantifiers": "Every real square matrix of the given order and every compatible finite row-endpoint map are quantified.",
+      "scope_and_credit": "The paper supplies the matrix class and labeling. The Trureturing proof uses the equivalent monotone row prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty set there is one permutation and its empty product is one. For a singleton the permanent is its diagonal entry.",
+      "clause": "principal-permanent",
+      "conclusion": "Every factor is the real permanent of the principal submatrix on the indicated set.",
+      "definitions": "The same finite subtype includes row and column indices into the ambient matrix. Mathlib’s permanent sums unsigned products over permutations.",
+      "dependencies": "Paper page 1. Target.lean lines 10–11. ThreeBlocks.lean lines 174–184 and 706–736 identify the principal submatrix construction and its count of allowed permutations.",
+      "hypotheses": "The definition applies to any matrix of the stated real type. The binary prefix conditions are used to prove the comparison.",
+      "nonvacuity": "The middle block at order two has two rows and columns and has permanent two for the all-ones matrix.",
+      "quantifiers": "The local definition works for every finite subset of the row and column labels.",
+      "scope_and_credit": "The permanent is the one used by the paper and implemented by Mathlib. The archive proves its row-factor formula for the same matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the zero remainder class is empty. At every order of at least three all three classes occur.",
+      "clause": "residue-classes",
+      "conclusion": "The product contains the principal permanents for remainders zero, one, and two.",
+      "definitions": "Adding one to the underlying finite index gives the label filtered by remainder.",
+      "dependencies": "Paper Section 6, paper.txt lines 1222–1225, and Conjecture 10.1 on page 62. Target.lean lines 12–14. ThreeBlocks.lean lines 742–744 and 795–831.",
+      "hypotheses": "The filter ranges over all labels of the matrix.",
+      "nonvacuity": "At order three each class contains one label.",
+      "quantifiers": "There is one factor for each of the three remainders after division by three.",
+      "scope_and_credit": "The residue classes follow the paper’s numbering. The proof rotates the internal zero-based classes to recover those labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one have no pairs. Order two allows the pair one and two.",
+      "clause": "order-and-cuts",
+      "conclusion": "Every admissible pair falls under the stated comparison.",
+      "definitions": "The paper’s integer cuts correspond to natural-number cuts because the first cut is at least one.",
+      "dependencies": "Paper page 62. Target.lean lines 5–9. The same three cut hypotheses occur in ThreeBlocks.lean line 812.",
+      "hypotheses": "The first cut is at least one, the second cut is strictly larger, and the second cut is at most the order.",
+      "nonvacuity": "An all-ones matrix of order two satisfies the bounds at the smallest admissible pair.",
+      "quantifiers": "The statement is universal in the matrix order and both cuts.",
+      "scope_and_credit": "The paper and the independent theorem quantify over all orders and all admissible cuts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first cut at one or a second cut at the order gives a singleton exterior block. The middle block contains both cuts even when they are adjacent.",
+      "clause": "closed-blocks",
+      "conclusion": "The first cut belongs to the first and middle blocks and the second cut belongs to the middle and final blocks.",
+      "definitions": "The first block runs from the first label through the first cut. The middle block runs from the first cut through the second cut. The final block runs from the second cut through the last label.",
+      "dependencies": "Paper page 62. Target.lean lines 15–17. ThreeBlocks.lean lines 738–740 and 746–793, with fixed-endpoint extension at lines 313–339.",
+      "hypotheses": "Both endpoint comparisons in every filter are inclusive. The cut hypotheses put all endpoints in range.",
+      "nonvacuity": "At order two the middle block contains both labels and the exterior blocks are the two singletons.",
+      "quantifiers": "Each of three factors is formed for the same order and pair of cuts.",
+      "scope_and_credit": "The paper specifies the shared endpoints. The Trureturing proof obtains the closed intervals by fixing the added labels in the permitted permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality admits equality and retains the empty and singleton factors in the smallest order.",
+      "clause": "product-inequality",
+      "conclusion": "The residue product is at most the closed-interval product. This is the paper’s inequality with the two sides written in reverse order.",
+      "definitions": "Both sides are products of three real principal permanents with the stated index sets.",
+      "dependencies": "Paper page 62. Target.lean lines 12–17. ThreeBlocks.lean lines 808–837. The archived Solution.lean applies the theorem directly.",
+      "hypotheses": "The three matrix assumptions and the three cut bounds agree with the archived theorem statement.",
+      "nonvacuity": "The all-ones matrix of order two gives strict inequality. Diagonal-ending prefixes give equality.",
+      "quantifiers": "The comparison holds for every matrix and pair of cuts satisfying the hypotheses.",
+      "scope_and_credit": "Pan, Skandera, and Wang posed the complete inequality. The pinned Trureturing theorem proves the same statement through a row-factor comparison and endpoint extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0b23034ae0fe126834e23c3c713adb5ad58231ae8aae6337b6e8cb3b284e8d6",
+  "repository": "lean4human/L4H-20261215-132905-F361-ThreeBlockPermanentalInequalityForUnitIntervalOrders",
+  "reviewer_operation": "site-review-uXUQAqnv76RAHmY1UGBaY7YUOLR4sEG0ucS270CzETY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The preserved paper’s page 62 states the complete three-block comparison. Pages 1 and 3–4 give the permanent and matrix conventions, and Section 6 gives the residue notation. The exact README and target excerpts account for all quantifiers, all matrix and cut hypotheses, the principal permanent, and every factor of the comparison. The previous review identifies the preserved proof and its archival provenance. Matching hashes and a fresh comparison of ThreeBlocks.lean lines 808–818 establish the same matrix class, cut domain, permanent, and six factors. Lines 819–837 give the full proof body, supported by the row-factor identity at lines 657–670, the disjoint comparison at lines 680–704, and the endpoint-extension step at lines 706–793. The preserved bridge applies that theorem with all six hypotheses. The source claim is supported by static inspection. The frozen README and archived publication reference list cite the original conjecture and omit a separate citation for this proof. The proposal credits the archived three-block theorem and records its exact locator. The independent Lean-proof footnote on paper page 3 belongs to the balanced two-block result in Section 8 and thanks Wenlin Zhang for bringing it to the authors’ attention. The archived English and Chinese statements and assumptions use identical formulas and equivalent prose.",
+  "source_digest": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
+  "target_id": "proposition"
+}
