@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The unit interval order is labeled by Algorithm 2.2 in Section 2. Equivalently, in one-based matrix indices, each row \\(i\\) has ones through column \\(b_i\\) and zeros thereafter, where \\(i\\le b_i\\le n\\) and \\(b_1\\le \\cdots\\le b_n\\).",
+      "id": "matrix-class",
+      "lean_fragment": "  ∀ (n h₁ h₂ : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → Fin n),\n    Monotone b →\n    (∀ i, i ≤ b i) →\n    (∀ i j, A i j = if j ≤ b i then 1 else 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(S\\subseteq[1,n]\\), write \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) for the real permanent of the principal submatrix, with \\(p(\\varnothing)=1\\).",
+      "id": "principal-permanent",
+      "lean_fragment": "    let p (s : Finset (Fin n)) : ℝ :=\n      (A.submatrix (fun i : ↥s => i.val) (fun i : ↥s => i.val)).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(r\\in\\{0,1,2\\}\\), set \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\).",
+      "id": "residue-classes",
+      "lean_fragment": "    p (Finset.univ.filter fun i => (i.val + 1) % 3 = 0) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 1) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every order \\(n\\) and every pair of integer cuts \\(1\\le h_1<h_2\\le n\\), does the following inequality hold?",
+      "id": "order-and-cuts",
+      "lean_fragment": "  ∀ (n h₁ h₂ : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → Fin n),\n    Monotone b →\n    (∀ i, i ≤ b i) →\n    (∀ i j, A i j = if j ≤ b i then 1 else 0) →\n    1 ≤ h₁ → h₁ < h₂ → h₂ ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\nAll three intervals are closed. Thus \\(h_1\\) belongs to the first and middle intervals, and \\(h_2\\) belongs to the middle and final intervals.",
+      "id": "closed-blocks",
+      "lean_fragment": "    p (Finset.univ.filter fun i => 1 ≤ i.val + 1 ∧ i.val + 1 ≤ h₁) *\n      p (Finset.univ.filter fun i => h₁ ≤ i.val + 1 ∧ i.val + 1 ≤ h₂) *\n      p (Finset.univ.filter fun i => h₂ ≤ i.val + 1 ∧ i.val + 1 ≤ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]",
+      "id": "product-inequality",
+      "lean_fragment": "    p (Finset.univ.filter fun i => (i.val + 1) % 3 = 0) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 1) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 2) ≤\n    p (Finset.univ.filter fun i => 1 ≤ i.val + 1 ∧ i.val + 1 ≤ h₁) *\n      p (Finset.univ.filter fun i => h₁ ≤ i.val + 1 ∧ i.val + 1 ≤ h₂) *\n      p (Finset.univ.filter fun i => h₂ ≤ i.val + 1 ∧ i.val + 1 ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2c9a9a2411bf79d275b54b2917365a653c07d05",
+  "reading": {
+    "en": {
+      "contribution": "The target states that for every naturally labeled unit interval order and every pair of strictly increasing cuts within its labels, the product of the three principal permanents on the consecutive closed intervals is at least the product of the three principal permanents on the remainder classes. The first cut belongs to the first and middle intervals and the second cut belongs to the middle and final intervals. The permanent on the empty index set is one. The preserved Trureturing proof compares row counts and extends permitted permutations to the closed intervals.",
+      "credit": "Sihong Pan, Mark Skandera, and Jiayuan Wang posed the three-block conjecture. The preserved Trureturing theorem for that conjecture supplies the independent formal proof.",
+      "motivation": "The paper’s two-block results motivate comparing three blocks of consecutive labels with the three classes of labels having the same remainder after division by three. The three-block conjecture uses two shared endpoints.",
+      "statement": "Let \\(A\\) be the antiadjacency matrix of an \\(n\\)-element unit interval order labeled as in Algorithm 2.2 of Pan, Skandera, and Wang. For \\(S\\subseteq[1,n]\\), write \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) for the real permanent of the principal submatrix, with \\(p(\\varnothing)=1\\). For \\(r\\in\\{0,1,2\\}\\), set \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\).\n\nFor every order \\(n\\) and every pair of integer cuts \\(1\\le h_1<h_2\\le n\\), does the following inequality hold?\n\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\nAll three intervals are closed. Thus \\(h_1\\) belongs to the first and middle intervals, and \\(h_2\\) belongs to the middle and final intervals.",
+      "title": "The three-block permanental inequality for unit interval orders"
+    },
+    "zh": {
+      "contribution": "该命题断言，对于按论文算法编号的任意单位区间序，以及编号范围内任意一对严格递增的分割点，三个连续闭区间对应的主子矩阵积和式之积，至少等于三个同余类对应的主子矩阵积和式之积。第一个分割点同时属于首区间和中间区间，第二个分割点同时属于中间区间和末区间。空指标集对应的积和式为一。Trureturing 保存的证明比较各行的计数，并将允许的置换延拓到闭区间。",
+      "credit": "三块猜想由 Sihong Pan、Mark Skandera 和 Jiayuan Wang 提出。Trureturing 保存的对应定理给出了独立的形式化证明。",
+      "motivation": "论文的两区块结果启发人们比较按连续编号取出的三个区块和按编号除以三所得余数划分的三个同余类。三块猜想中的相邻区间共用端点。",
+      "statement": "设 \\(A\\) 是按 Pan、Skandera 和 Wang 的算法 2.2 编号的一个 \\(n\\) 元单位区间序的反邻接矩阵。对于 \\(S\\subseteq[1,n]\\)，记 \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) 为主子矩阵的实数积和式，并约定 \\(p(\\varnothing)=1\\)。对于 \\(r\\in\\{0,1,2\\}\\)，令 \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\)。\n\n对任意阶数 \\(n\\) 及任意满足 \\(1\\le h_1<h_2\\le n\\) 的整数分割点，下式是否成立？\n\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\n这三个区间均为闭区间。因此，\\(h_1\\) 同时属于第一个区间和中间区间，\\(h_2\\) 同时属于中间区间和最后一个区间。",
+      "title": "单位区间序的三个区块积和式不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-132905-F361-ThreeBlockPermanentalInequalityForUnitIntervalOrders",
+  "review_scope": {
+    "boundary_cases": "Orders zero and one have no admissible cuts. At order two, the zero remainder class is empty and contributes one. A first cut of one makes the first interval a singleton. A final cut at the matrix order makes the final interval a singleton. The middle interval always includes both distinct cuts.",
+    "correspondence": {
+      "conclusion": "The residue-class product is at most the product of the three closed-interval permanents. The paper prints the interval product first with the greater-than-or-equal comparison.",
+      "correspondence": "The paper’s binary matrices have weakly decreasing rows, weakly increasing columns, and ones on and below the diagonal. Taking the last one of each row gives the target’s endpoints, and the endpoint hypotheses reconstruct exactly those matrices. Zero sets in columns give nested predecessor sets and zero sets in rows give reverse-nested successor sets. The score in Algorithm 2.2 is therefore nondecreasing in matrix order. A tied score makes both counts equal and hence preserves both nested sets and the matrix under tied relabeling.",
+      "definitions": "The finite index type has exactly the matrix order as its size. Adding one to each underlying index gives the paper’s labels. A common filtered index set selects both rows and columns for each real principal permanent. The residue filters take the remainder of the one-based label. Each interval uses inclusive lower and upper tests.",
+      "hypotheses": "The row endpoints belong to the finite index type, are nondecreasing, and reach the diagonal. Every entry is one through its row endpoint and zero thereafter. The cut constraints impose a first cut at least one, a strictly larger second cut, and a second cut at most the matrix order.",
+      "reviewer": "site-review-uXUQAqnv76RAHmY1UGBaY7YUOLR4sEG0ucS270CzETY",
+      "scope": "The target covers every order and admissible pair of cuts within the unit interval order antiadjacency class. The archived English and Chinese publication statements and assumptions agree on the matrix class, the one-based labels, the empty permanent, the cut domain, all six factors, the direction, and the shared endpoints. The proposal supplies prose in both languages.",
+      "source_statement": "Pan, Skandera, and Wang, arXiv 2610.04809v2, Section 10, Conjecture 10.1, printed and PDF page 62. The matrix class and labeling are in Section 2 on pages 3 and 4. Section 6 defines the residue-class interval notation. https://arxiv.org/pdf/2610.04809v2#page=62"
+    },
+    "dependencies": "The target uses Mathlib’s matrix permanent. The independent proof is Trureturing’s PSW.PanSkanderaWangThreeBlocks.conjecture_10_1, preserved in ThreeBlocks.lean lines 806–837 at revision 5f22a19c5a468d05a41c0b009a966fb1cf27d307. The archived theorem uses the same six hypotheses and six index filters after unfolding the principal permanent. Its proof compares row-factor thresholds for disjoint blocks and embeds allowed permutations by fixing the added endpoints.",
+    "domains": "The order and cuts are natural numbers in the target. Every integer cut allowed by the paper’s bounds is a positive natural number. Rows, columns, and row endpoints range over the same finite index type. The matrix entries and permanent values are real.",
+    "nonvacuity": "At order two the all-ones matrix and the cuts one and two satisfy all hypotheses. The residue product is one and the interval product is two. Taking every row endpoint at its diagonal gives equality because only the identity permutation contributes to each principal permanent.",
+    "preparer": "site-publication-c2c9a9a2411bf79d275b54b2917365a653c07d05",
+    "reviewer": "site-review-uXUQAqnv76RAHmY1UGBaY7YUOLR4sEG0ucS270CzETY",
+    "source_sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
+    "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sihong Pan",
+      "Mark Skandera",
+      "Jiayuan Wang"
+    ],
+    "locator": "Section 10, Conjecture 10.1, printed page 62 (PDF page 62)",
+    "path": "README.md",
+    "prior_credit": "Sihong Pan, Mark Skandera, and Jiayuan Wang posed this conjecture in Section 10 of their paper.",
+    "revision": "c2c9a9a2411bf79d275b54b2917365a653c07d05",
+    "sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f"
+  },
+  "source_digest": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
+  "sources": {
+    "README.md": {
+      "sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Pan–Skandera–Wang Conjecture 10.1 with the paper's one-based labels and closed blocks. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n h₁ h₂ : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → Fin n),\n    Monotone b →\n    (∀ i, i ≤ b i) →\n    (∀ i j, A i j = if j ≤ b i then 1 else 0) →\n    1 ≤ h₁ → h₁ < h₂ → h₂ ≤ n →\n    let p (s : Finset (Fin n)) : ℝ :=\n      (A.submatrix (fun i : ↥s => i.val) (fun i : ↥s => i.val)).permanent\n    p (Finset.univ.filter fun i => (i.val + 1) % 3 = 0) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 1) *\n      p (Finset.univ.filter fun i => (i.val + 1) % 3 = 2) ≤\n    p (Finset.univ.filter fun i => 1 ≤ i.val + 1 ∧ i.val + 1 ≤ h₁) *\n      p (Finset.univ.filter fun i => h₁ ≤ i.val + 1 ∧ i.val + 1 ≤ h₂) *\n      p (Finset.univ.filter fun i => h₂ ≤ i.val + 1 ∧ i.val + 1 ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187"
+  },
+  "target_id": "proposition"
+}
