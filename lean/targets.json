@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187",
-      "source": {
-        "revision": "c2c9a9a2411bf79d275b54b2917365a653c07d05",
-        "path": "README.md",
-        "sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
-        "authors": [
-          "Sihong Pan",
-          "Mark Skandera",
-          "Jiayuan Wang"
-        ],
-        "locator": "Section 10, Conjecture 10.1, printed page 62 (PDF page 62)",
-        "prior_credit": "Sihong Pan, Mark Skandera, and Jiayuan Wang posed this conjecture in Section 10 of their paper."
-      },
       "reading": {
         "en": {
           "statement": "Let \\(A\\) be the antiadjacency matrix of an \\(n\\)-element unit interval order labeled as in Algorithm 2.2 of Pan, Skandera, and Wang. For \\(S\\subseteq[1,n]\\), write \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) for the real permanent of the principal submatrix, with \\(p(\\varnothing)=1\\). For \\(r\\in\\{0,1,2\\}\\), set \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\).\n\nFor every order \\(n\\) and every pair of integer cuts \\(1\\le h_1<h_2\\le n\\), does the following inequality hold?\n\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\nAll three intervals are closed. Thus \\(h_1\\) belongs to the first and middle intervals, and \\(h_2\\) belongs to the middle and final intervals.",
@@ -37,7 +23,45 @@
           "title": "单位区间序的三个区块积和式不等式",
           "value": "这一形式化精确表述了适用于任意矩阵阶数和任意合法分割点的猜想。它按原文的矩阵编号，刻画了同余类与三个端点重叠的主子矩阵区块之间的关系。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Orders zero and one have no admissible cuts. At order two, the zero remainder class is empty and contributes one. A first cut of one makes the first interval a singleton. A final cut at the matrix order makes the final interval a singleton. The middle interval always includes both distinct cuts.",
+        "correspondence": {
+          "conclusion": "The residue-class product is at most the product of the three closed-interval permanents. The paper prints the interval product first with the greater-than-or-equal comparison.",
+          "correspondence": "The paper’s binary matrices have weakly decreasing rows, weakly increasing columns, and ones on and below the diagonal. Taking the last one of each row gives the target’s endpoints, and the endpoint hypotheses reconstruct exactly those matrices. Zero sets in columns give nested predecessor sets and zero sets in rows give reverse-nested successor sets. The score in Algorithm 2.2 is therefore nondecreasing in matrix order. A tied score makes both counts equal and hence preserves both nested sets and the matrix under tied relabeling.",
+          "definitions": "The finite index type has exactly the matrix order as its size. Adding one to each underlying index gives the paper’s labels. A common filtered index set selects both rows and columns for each real principal permanent. The residue filters take the remainder of the one-based label. Each interval uses inclusive lower and upper tests.",
+          "hypotheses": "The row endpoints belong to the finite index type, are nondecreasing, and reach the diagonal. Every entry is one through its row endpoint and zero thereafter. The cut constraints impose a first cut at least one, a strictly larger second cut, and a second cut at most the matrix order.",
+          "reviewer": "site-review-uXUQAqnv76RAHmY1UGBaY7YUOLR4sEG0ucS270CzETY",
+          "scope": "The target covers every order and admissible pair of cuts within the unit interval order antiadjacency class. The archived English and Chinese publication statements and assumptions agree on the matrix class, the one-based labels, the empty permanent, the cut domain, all six factors, the direction, and the shared endpoints. The proposal supplies prose in both languages.",
+          "source_statement": "Pan, Skandera, and Wang, arXiv 2610.04809v2, Section 10, Conjecture 10.1, printed and PDF page 62. The matrix class and labeling are in Section 2 on pages 3 and 4. Section 6 defines the residue-class interval notation. https://arxiv.org/pdf/2610.04809v2#page=62"
+        },
+        "dependencies": "The target uses Mathlib’s matrix permanent. The independent proof is Trureturing’s PSW.PanSkanderaWangThreeBlocks.conjecture_10_1, preserved in ThreeBlocks.lean lines 806–837 at revision 5f22a19c5a468d05a41c0b009a966fb1cf27d307. The archived theorem uses the same six hypotheses and six index filters after unfolding the principal permanent. Its proof compares row-factor thresholds for disjoint blocks and embeds allowed permutations by fixing the added endpoints.",
+        "domains": "The order and cuts are natural numbers in the target. Every integer cut allowed by the paper’s bounds is a positive natural number. Rows, columns, and row endpoints range over the same finite index type. The matrix entries and permanent values are real.",
+        "evidence": {
+          "audit_sha256": "7c873e09d69ccda476610e2f52f2ef31c771ebc765375e603495d7220a8009ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0b23034ae0fe126834e23c3c713adb5ad58231ae8aae6337b6e8cb3b284e8d6"
+        },
+        "nonvacuity": "At order two the all-ones matrix and the cuts one and two satisfy all hypotheses. The residue product is one and the interval product is two. Taking every row endpoint at its diagonal gives equality because only the identity permutation contributes to each principal permanent.",
+        "preparer": "site-publication-c2c9a9a2411bf79d275b54b2917365a653c07d05",
+        "reviewer": "site-review-uXUQAqnv76RAHmY1UGBaY7YUOLR4sEG0ucS270CzETY",
+        "source_sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
+        "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187"
+      },
+      "source": {
+        "authors": [
+          "Sihong Pan",
+          "Mark Skandera",
+          "Jiayuan Wang"
+        ],
+        "locator": "Section 10, Conjecture 10.1, printed page 62 (PDF page 62)",
+        "path": "README.md",
+        "prior_credit": "Sihong Pan, Mark Skandera, and Jiayuan Wang posed this conjecture in Section 10 of their paper.",
+        "revision": "c2c9a9a2411bf79d275b54b2917365a653c07d05",
+        "sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f"
+      },
+      "state": "ready",
+      "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187"
     }
   }
 }
