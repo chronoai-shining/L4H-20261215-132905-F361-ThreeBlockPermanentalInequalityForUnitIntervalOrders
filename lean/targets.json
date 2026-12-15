@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-132905-F361-ThreeBlockPermanentalInequalityForUnitIntervalOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e392d5fc0683ba21bcbca025f42161581966fda535511d7ccef614c4dcaa0187",
+      "source": {
+        "revision": "c2c9a9a2411bf79d275b54b2917365a653c07d05",
+        "path": "README.md",
+        "sha256": "c905da9c5852b07ed7d6656d0c52fb256c5b85df34f5f3d27b113198b82c415f",
+        "authors": [
+          "Sihong Pan",
+          "Mark Skandera",
+          "Jiayuan Wang"
+        ],
+        "locator": "Section 10, Conjecture 10.1, printed page 62 (PDF page 62)",
+        "prior_credit": "Sihong Pan, Mark Skandera, and Jiayuan Wang posed this conjecture in Section 10 of their paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let \\(A\\) be the antiadjacency matrix of an \\(n\\)-element unit interval order labeled as in Algorithm 2.2 of Pan, Skandera, and Wang. For \\(S\\subseteq[1,n]\\), write \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) for the real permanent of the principal submatrix, with \\(p(\\varnothing)=1\\). For \\(r\\in\\{0,1,2\\}\\), set \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\).\n\nFor every order \\(n\\) and every pair of integer cuts \\(1\\le h_1<h_2\\le n\\), does the following inequality hold?\n\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\nAll three intervals are closed. Thus \\(h_1\\) belongs to the first and middle intervals, and \\(h_2\\) belongs to the middle and final intervals.",
+          "title": "The three-block permanental inequality for unit interval orders",
+          "value": "Formalizing the conjecture gives a precise statement for every matrix order and every admissible pair of cuts. It checks the relationship between residue classes and three overlapping principal blocks using the paper’s matrix labeling."
+        },
+        "zh": {
+          "statement": "设 \\(A\\) 是按 Pan、Skandera 和 Wang 的算法 2.2 编号的一个 \\(n\\) 元单位区间序的反邻接矩阵。对于 \\(S\\subseteq[1,n]\\)，记 \\(p(S)=\\operatorname{per}_{\\mathbb R}(A_{S,S})\\) 为主子矩阵的实数积和式，并约定 \\(p(\\varnothing)=1\\)。对于 \\(r\\in\\{0,1,2\\}\\)，令 \\(R_r=\\{i\\in[1,n]:i\\equiv r\\pmod{3}\\}\\)。\n\n对任意阶数 \\(n\\) 及任意满足 \\(1\\le h_1<h_2\\le n\\) 的整数分割点，下式是否成立？\n\\[\np([1,h_1])\\,p([h_1,h_2])\\,p([h_2,n])\n\\;\\ge\\; p(R_0)\\,p(R_1)\\,p(R_2).\n\\]\n这三个区间均为闭区间。因此，\\(h_1\\) 同时属于第一个区间和中间区间，\\(h_2\\) 同时属于中间区间和最后一个区间。",
+          "title": "单位区间序的三个区块积和式不等式",
+          "value": "这一形式化精确表述了适用于任意矩阵阶数和任意合法分割点的猜想。它按原文的矩阵编号，刻画了同余类与三个端点重叠的主子矩阵区块之间的关系。"
+        }
+      }
+    }
+  }
 }
